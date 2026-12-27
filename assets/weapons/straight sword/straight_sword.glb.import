@@ -46,7 +46,7 @@ _subresources={
 "mesh_instance/layers": 512
 },
 "PATH:Hild": {
-"mesh_instance/layers": 512
+"mesh_instance/layers": 1023
 }
 }
 }

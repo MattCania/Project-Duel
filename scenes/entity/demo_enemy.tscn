@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dn412dvdg0vrq"]
+
+[ext_resource type="Script" uid="uid://cfucmllb1qsuv" path="res://scripts/entity/demo_enemy.gd" id="1_ydqt3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ydqt3"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ydqt3"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ip8tk"]
+material = SubResource("StandardMaterial3D_ydqt3")
+size = Vector3(1, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iipuv"]
+size = Vector3(1, 2, 1)
+
+[node name="DemoEnemy" type="Node3D" unique_id=1481574564 groups=["enemy"]]
+script = ExtResource("1_ydqt3")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1662849844 groups=["enemy"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1744856552 groups=["enemy"]]
+shape = SubResource("BoxShape3D_ydqt3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1203911952]
+mesh = SubResource("BoxMesh_ip8tk")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1865767276 groups=["enemy"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1853341574 groups=["enemy"]]
+shape = SubResource("BoxShape3D_iipuv")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1977613199]
+pitch_scale = 2.0
+autoplay = true

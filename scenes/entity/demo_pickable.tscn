@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://gcddyjoexi5q"]
+
+[ext_resource type="Script" uid="uid://c5l0u4mwvsvq7" path="res://scripts/entity/demo_pickable.gd" id="1_twbgx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_twbgx"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_byoyn"]
+radius = 0.25
+
+[node name="DemoPickable" type="RigidBody3D" unique_id=1194480692]
+script = ExtResource("1_twbgx")
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=889422241]
+
+[node name="DetectionCollision" type="CollisionShape3D" parent="DetectionArea" unique_id=1122552937]
+shape = SubResource("SphereShape3D_twbgx")
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1294959444]
+shape = SubResource("SphereShape3D_byoyn")

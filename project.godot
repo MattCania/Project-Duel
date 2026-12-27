@@ -27,6 +27,8 @@ entity=""
 object=""
 item=""
 ground=""
+weapon=""
+enemy=""
 
 [gui]
 

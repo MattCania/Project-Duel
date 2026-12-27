@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bw51scem1vbqx" path="res://scenes/characters/player.tscn" id="1_ml0wh"]
 [ext_resource type="Texture2D" uid="uid://5udik6v3tra7" path="res://assets/skyboxes/pizzo_pernice_puresky_4k.exr" id="1_n1kss"]
+[ext_resource type="PackedScene" uid="uid://ldje0vx1graj" path="res://scenes/weapons/straight_sword.tscn" id="3_ip8tk"]
+[ext_resource type="PackedScene" uid="uid://dn412dvdg0vrq" path="res://scenes/entity/demo_enemy.tscn" id="4_ip8tk"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ml0wh"]
 panorama = ExtResource("1_n1kss")
@@ -27,6 +29,7 @@ environment = SubResource("Environment_bnmtf")
 [node name="Ground" type="Node3D" parent="." unique_id=1039035000]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1017997481]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Ground/StaticBody3D" unique_id=519339644]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
@@ -35,32 +38,66 @@ mesh = SubResource("PlaneMesh_a2ikd")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=398988832]
 shape = SubResource("WorldBoundaryShape3D_g5n0d")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1280323561 groups=["object"]]
-transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0, 0.4265613, -2.1807642)
+[node name="CSGMeshes" type="Node3D" parent="Ground" unique_id=961852254]
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=1207795494]
+transform = Transform3D(2.74, 0, 0, 0, 2.576289, 0, 0, 0, 7.1239996, -16.65286, 1.3116128, 7.157997)
 use_collision = true
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1128064261 groups=["object"]]
-transform = Transform3D(-0.3396885, 0, -0.32166624, 0, 1.5, 0, 0.19051117, 0, -0.57354283, -1.2029128, 0.4265613, 0.8172116)
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground/CSGMeshes/CSGBox3D5" unique_id=1581782828]
+transform = Transform3D(1, 0, 0, 0, 1.4142135, -0.70710677, 0, 1.4142135, 0.70710677, 0, 0.20734358, -0.5)
+operation = 2
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=1402962794]
+transform = Transform3D(-2.7399998, 0, -6.2279975e-07, 0, 2.5762887, 0, 2.395384e-07, 0, -7.123999, -16.65286, 1.3207004, -7.1925864)
 use_collision = true
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=563129498 groups=["object"]]
-transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 1.9560108, 0.4265613, 0.8172116)
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground/CSGMeshes/CSGBox3D6" unique_id=1249027661]
+transform = Transform3D(1, 0, 0, 0, 1.4142135, -0.70710677, 0, 1.4142135, 0.70710677, 0, 0.20734358, -0.5)
+operation = 2
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=1796242182]
+transform = Transform3D(2.74, 0, 0, 0, 2.576289, 0, 0, 0, 7.1239996, 16.514498, 1.3116128, 7.157997)
 use_collision = true
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=325660925 groups=["object"]]
-transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 2.9560108, 2.4265614, -2.1827884)
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground/CSGMeshes/CSGBox3D7" unique_id=981158234]
+transform = Transform3D(1, 0, 0, 0, 1.4142135, -0.70710677, 0, 1.4142135, 0.70710677, 0, 0.20734358, -0.5)
+operation = 2
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=2007561477]
+transform = Transform3D(-2.7399998, 0, -6.2279975e-07, 0, 2.5762887, 0, 2.395384e-07, 0, -7.123999, 16.514498, 1.3207004, -7.1925864)
 use_collision = true
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1454449676 groups=["object"]]
-transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 4.956011, 1.8788831, -2.1827884)
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground/CSGMeshes/CSGBox3D8" unique_id=814200926]
+transform = Transform3D(1, 0, 0, 0, 1.4142135, -0.70710677, 0, 1.4142135, 0.70710677, 0, 0.20734358, -0.5)
+operation = 2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=164454248]
+transform = Transform3D(36, 0, 0, 0, 5, 0, 0, 0, 5, 0, 2.433525, 17)
 use_collision = true
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=2062279299]
-transform = Transform3D(9.042656, 0, 0, 0, 2.7571945, 0, 0, 0, 0.10783422, 0, 1.3600663, 6.8725095)
+[node name="CSGBox3D2" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=1630321581]
+transform = Transform3D(36, 0, 0, 0, 5, 0, 0, 0, 5, 0, 2.433525, -17)
 use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=485929240]
+transform = Transform3D(36, 0, 0, 0, 2.5, 0, 0, 0, 3.6958272, 0, 1.349514, 12.565812)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Ground/CSGMeshes" unique_id=1813338237]
+transform = Transform3D(36, 0, 0, 0, 2.5, 0, 0, 0, 3.6958272, 0, 1.349514, -12.565812)
+use_collision = true
+
+[node name="Objects" type="Node3D" parent="." unique_id=1281539631]
 
 [node name="Player" parent="." unique_id=538495279 instance=ExtResource("1_ml0wh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008187294, 0.9846189, 0.015760183)
+right_hand_slot = ExtResource("3_ip8tk")
+left_hand_slot = ExtResource("3_ip8tk")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1051355022]
-transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 0, 1, -8)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=590069713]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 5, 7)
+
+[node name="DemoEnemy" parent="." unique_id=1481574564 node_paths=PackedStringArray("player") groups=["entity"] instance=ExtResource("4_ip8tk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1, 0)
+player = NodePath("../Player")

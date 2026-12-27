@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bw51scem1vbqx"]
+
+[ext_resource type="Script" uid="uid://p32xnahn1e3h" path="res://scripts/characters/player.gd" id="1_rp718"]
+[ext_resource type="Texture2D" uid="uid://ccvtxrlqvq8g0" path="res://assets/images/7f89f45c-5d5b-47b6-98c4-14831384b95f.png" id="2_yewv4"]
+[ext_resource type="PackedScene" uid="uid://ldje0vx1graj" path="res://scenes/weapons/straight_sword.tscn" id="3_76oj4"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wocps"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_76oj4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dyp2m"]
+albedo_texture = ExtResource("2_yewv4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yewv4"]
+material = SubResource("StandardMaterial3D_dyp2m")
+
+[node name="Player" type="CharacterBody3D" unique_id=538495279]
+script = ExtResource("1_rp718")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=2096117750]
+mesh = SubResource("CapsuleMesh_wocps")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=74686874]
+shape = SubResource("CapsuleShape3D_76oj4")
+
+[node name="NeckPivot" type="Node3D" parent="." unique_id=1855710225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="NeckPivot" unique_id=1487117793]
+cull_mask = 1048063
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NeckPivot" unique_id=1702388173]
+transform = Transform3D(-0.3149999, 0, -5.9010368e-08, 4.1307256e-08, -5.3290705e-15, -0.45, 0, -0.7499999, 1.7881394e-08, 0, 0, 0)
+mesh = SubResource("PlaneMesh_yewv4")
+
+[node name="Casts" type="Node3D" parent="." unique_id=568307145]
+
+[node name="CrouchCast1" type="RayCast3D" parent="Casts" unique_id=1906079997]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.5, 0)
+
+[node name="CrouchCast2" type="RayCast3D" parent="Casts" unique_id=697081102]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.5, 0.5, 0)
+
+[node name="CrouchCast3" type="RayCast3D" parent="Casts" unique_id=1322938854]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.5, 0.5)
+
+[node name="CrouchCast4" type="RayCast3D" parent="Casts" unique_id=1495031783]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0.5, -0.5)
+
+[node name="CrouchCast5" type="RayCast3D" parent="Casts" unique_id=115978842]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, -0.5, 0.5, 0)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=686921034]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1484132725]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="ItemCamera" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1969086530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+cull_mask = 1048064
+
+[node name="Hands" type="Node3D" parent="SubViewportContainer/SubViewport/ItemCamera" unique_id=1295212389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.25, -1)
+
+[node name="straight_sword" parent="SubViewportContainer/SubViewport/ItemCamera/Hands" unique_id=929156757 instance=ExtResource("3_76oj4")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1727311745]
