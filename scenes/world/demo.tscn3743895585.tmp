@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b0siti7l087ly"]
+
+[ext_resource type="PackedScene" uid="uid://bw51scem1vbqx" path="res://scenes/characters/player.tscn" id="1_ml0wh"]
+
+[sub_resource type="Environment" id="Environment_bnmtf"]
+ambient_light_source = 3
+ambient_light_color = Color(0.8783948, 0.9036273, 0.8288679, 1)
+ambient_light_energy = 5.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a2ikd"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g5n0d"]
+
+[node name="Demo" type="Node3D" unique_id=1295378963]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2084692474]
+environment = SubResource("Environment_bnmtf")
+
+[node name="Ground" type="Node3D" parent="." unique_id=1039035000]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1017997481]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground/StaticBody3D" unique_id=519339644]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_a2ikd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=398988832]
+shape = SubResource("WorldBoundaryShape3D_g5n0d")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1280323561]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0, 0.4265613, -2.1807642)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1128064261]
+transform = Transform3D(-0.3396885, 0, -0.32166624, 0, 1.5, 0, 0.19051117, 0, -0.57354283, -1.2029128, 0.4265613, 0.8172116)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=563129498]
+transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 1.9560108, 0.4265613, 0.8172116)
+use_collision = true
+
+[node name="Player" parent="." unique_id=538495279 instance=ExtResource("1_ml0wh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mouse_sens_multiplier = null
+
+[node name="AreaLight3D" type="AreaLight3D" parent="." unique_id=432161140]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3, 0)
+light_energy = 10.0

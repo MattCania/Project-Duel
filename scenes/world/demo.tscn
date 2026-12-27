@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://b0siti7l087ly"]
+
+[ext_resource type="PackedScene" uid="uid://bw51scem1vbqx" path="res://scenes/characters/player.tscn" id="1_ml0wh"]
+[ext_resource type="Texture2D" uid="uid://5udik6v3tra7" path="res://assets/skyboxes/pizzo_pernice_puresky_4k.exr" id="1_n1kss"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ml0wh"]
+panorama = ExtResource("1_n1kss")
+
+[sub_resource type="Sky" id="Sky_n1kss"]
+sky_material = SubResource("PanoramaSkyMaterial_ml0wh")
+
+[sub_resource type="Environment" id="Environment_bnmtf"]
+background_mode = 2
+sky = SubResource("Sky_n1kss")
+ambient_light_source = 3
+ambient_light_color = Color(0.8783948, 0.9036273, 0.8288679, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a2ikd"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g5n0d"]
+
+[node name="Demo" type="Node3D" unique_id=1295378963]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2084692474]
+environment = SubResource("Environment_bnmtf")
+
+[node name="Ground" type="Node3D" parent="." unique_id=1039035000]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground" unique_id=1017997481]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground/StaticBody3D" unique_id=519339644]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_a2ikd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D" unique_id=398988832]
+shape = SubResource("WorldBoundaryShape3D_g5n0d")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1280323561 groups=["object"]]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, 0, 0.4265613, -2.1807642)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1128064261 groups=["object"]]
+transform = Transform3D(-0.3396885, 0, -0.32166624, 0, 1.5, 0, 0.19051117, 0, -0.57354283, -1.2029128, 0.4265613, 0.8172116)
+use_collision = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=563129498 groups=["object"]]
+transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 1.9560108, 0.4265613, 0.8172116)
+use_collision = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=325660925 groups=["object"]]
+transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 2.9560108, 2.4265614, -2.1827884)
+use_collision = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1454449676 groups=["object"]]
+transform = Transform3D(-1.0498031, 0, 0.87731826, 0, 1.5, 0, 0.5887724, 0, 1.564291, 4.956011, 1.8788831, -2.1827884)
+use_collision = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=2062279299]
+transform = Transform3D(9.042656, 0, 0, 0, 2.7571945, 0, 0, 0, 0.10783422, 0, 1.3600663, 6.8725095)
+use_collision = true
+
+[node name="Player" parent="." unique_id=538495279 instance=ExtResource("1_ml0wh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1051355022]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, 0, 1, -8)

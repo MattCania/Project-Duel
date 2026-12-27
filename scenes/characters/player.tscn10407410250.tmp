@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bw51scem1vbqx"]
+
+[ext_resource type="Script" uid="uid://p32xnahn1e3h" path="res://scripts/characters/player.gd" id="1_rp718"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wocps"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rp718"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n1kss"]
+albedo_color = Color(0, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rp718"]
+material = SubResource("StandardMaterial3D_n1kss")
+
+[node name="Player" type="CharacterBody3D" unique_id=538495279]
+script = ExtResource("1_rp718")
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=2096117750]
+visible = false
+mesh = SubResource("CapsuleMesh_wocps")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=74686874]
+shape = SubResource("CylinderShape3D_rp718")
+
+[node name="NeckPivot" type="Node3D" parent="." unique_id=1855710225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="PlayerCamera" type="Camera3D" parent="NeckPivot" unique_id=1487117793]
+cull_mask = 1048063
+
+[node name="Casts" type="Node3D" parent="." unique_id=568307145]
+
+[node name="CrouchRaycast" type="RayCast3D" parent="Casts" unique_id=653588172]
+transform = Transform3D(10, 0, 0, 0, -1, -1.509958e-06, 0, 1.509958e-07, -10, 0, 0, 0)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=686921034]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1484132725]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="ItemCamera" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1969086530]
+cull_mask = 1048064
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/ItemCamera" unique_id=526053742]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, -2)
+visible = false
+layers = 512
+mesh = SubResource("BoxMesh_rp718")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1727311745]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bw51scem1vbqx"]
+
+[ext_resource type="Script" uid="uid://p32xnahn1e3h" path="res://scripts/characters/player.gd" id="1_rp718"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_wocps"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rp718"]
+
+[node name="Player" type="CharacterBody3D" unique_id=538495279]
+script = ExtResource("1_rp718")
+
+[node name="NeckPivot" type="Node3D" parent="." unique_id=1855710225]
+
+[node name="PlayerCamera" type="Camera3D" parent="NeckPivot" unique_id=1487117793]
+
+[node name="PlayerMesh" type="MeshInstance3D" parent="." unique_id=2096117750]
+mesh = SubResource("CapsuleMesh_wocps")
+
+[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=74686874]
+shape = SubResource("CylinderShape3D_rp718")
