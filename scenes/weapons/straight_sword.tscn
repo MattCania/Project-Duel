@@ -112,8 +112,8 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_r1kbk"]
-resource_name = "sword_attack"
-length = 0.36666667
+resource_name = "sword_attack_1"
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -121,10 +121,10 @@ tracks/0/path = NodePath("straight_sword:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.23333335, 0.36666667),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.5235988, 0, 0), Vector3(-1.4660767, 0.52359873, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0.31004617, 0, 0), Vector3(-1.5225493, 0.15009288, 0), Vector3(0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -133,15 +133,99 @@ tracks/1/path = NodePath("straight_sword:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.23333335, 0.36666667),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(-2, 0, -2), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(0, 0, -0.49764013), Vector3(-0.4079094, 0, -1.1609373), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_8v0bs"]
+resource_name = "sword_attack_2"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("straight_sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.20000002, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.40341163, 0, 0.10130644), Vector3(0.37, 0, -0.97), Vector3(-2, 0, -1.636), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("straight_sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.37699112, 0.2443461, -0.94596845), Vector3(0.13962634, 0.3700098, -1.2723451), Vector3(0.13962634, 2.7960174, -1.6598082), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6rmvt"]
+resource_name = "sword_attack_3"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("straight_sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 0.6754377), Vector3(0, 0, -3.3245623), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("straight_sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.5707964, 0.1957447, 0), Vector3(-1.5707964, 0.1957447, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_blubk"]
+resource_name = "sword_attack_4"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("straight_sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.16666667, 0.23333333, 0.3, 0.39769122),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2, 0, 0), Vector3(-2, 0, -1.6614354), Vector3(-0.50563836, 0, -1.6614354), Vector3(0.5625012, 0, -1.6614354), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("straight_sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.16666667, 0.23333333, 0.3, 0.39769122),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0, 1.087353), Vector3(1.744966e-08, -0.6085244, 1.4536264), Vector3(6.703921e-10, -1.7297784, 1.4536264), Vector3(-6.677862e-11, -2.0566278, 1.4536264), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_amrun"]
 resource_name = "sword_block"
-length = 0.2
+length = 0.1
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -149,7 +233,7 @@ tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.16666667),
+"times": PackedFloat32Array(0.06666667),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -163,10 +247,10 @@ tracks/1/path = NodePath("straight_sword:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.2),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0, 0.6422837, -0.963603), Vector3(0, 0, 0)]
+"values": [Vector3(0, 0, 0), Vector3(-1.3038635, 0.642, 0.37185633)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -175,17 +259,78 @@ tracks/2/path = NodePath("straight_sword:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.10000001, 0.2),
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.0471975, -7.571035e-08, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_wkrqk"]
+resource_name = "sword_block_attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("straight_sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(-1.0471975, -7.571035e-08, 1.5707964), Vector3(0, 0, 0)]
+"values": [Vector3(-1.3038635, 0.642, 0.37185633), Vector3(-1.3038635, 0.642, 0.99353635), Vector3(-1.3038635, 0.642, 0.37185633)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("straight_sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.0471975, -7.571035e-08, 1.5707964), Vector3(-1.0471975, -7.5710346e-08, 1.5707964), Vector3(-1.0471975, -7.571035e-08, 1.5707964)]
+}
+
+[sub_resource type="Animation" id="Animation_l24hr"]
+resource_name = "sword_unblock"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("straight_sword:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.642, 0.372), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("straight_sword:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.0471975, -7.571035e-08, 1.5707964), Vector3(0, 0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_amrun"]
 _data = {
 &"RESET": SubResource("Animation_o0u6e"),
-&"sword_attack": SubResource("Animation_r1kbk"),
-&"sword_block": SubResource("Animation_amrun")
+&"sword_attack_1": SubResource("Animation_r1kbk"),
+&"sword_attack_2": SubResource("Animation_8v0bs"),
+&"sword_attack_3": SubResource("Animation_6rmvt"),
+&"sword_attack_4": SubResource("Animation_blubk"),
+&"sword_block": SubResource("Animation_amrun"),
+&"sword_block_attack": SubResource("Animation_wkrqk"),
+&"sword_unblock": SubResource("Animation_l24hr")
 }
 
 [node name="StraightSword" type="Node3D" unique_id=775243167 groups=["weapon"]]
@@ -193,7 +338,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_o0u6e")
 
 [node name="straight_sword" type="Node3D" parent="." unique_id=80536548]
-transform = Transform3D(0.49999985, 0, 0, 0, 0.4999998, 0, 0, 0, 0.49999982, 0, 0, 0)
+transform = Transform3D(0.49999952, 0, 0, 0, 0.49999973, 0, 0, 0, 0.49999976, 0, 0, 0)
 
 [node name="Blade" type="MeshInstance3D" parent="straight_sword" unique_id=391574612]
 transform = Transform3D(0.09999999, 0, 0, 0, 2.5, 0, 0, 0, 0.5, 0, 2.6874096, 0)

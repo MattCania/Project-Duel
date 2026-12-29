@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://bw51scem1vbqx" path="res://scenes/characters/player.tscn" id="1_ml0wh"]
 [ext_resource type="Texture2D" uid="uid://5udik6v3tra7" path="res://assets/skyboxes/pizzo_pernice_puresky_4k.exr" id="1_n1kss"]
-[ext_resource type="PackedScene" uid="uid://ldje0vx1graj" path="res://scenes/weapons/straight_sword.tscn" id="3_ip8tk"]
 [ext_resource type="PackedScene" uid="uid://dn412dvdg0vrq" path="res://scenes/entity/demo_enemy.tscn" id="4_ip8tk"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ml0wh"]
@@ -92,8 +91,6 @@ use_collision = true
 
 [node name="Player" parent="." unique_id=538495279 instance=ExtResource("1_ml0wh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008187294, 0.9846189, 0.015760183)
-right_hand_slot = ExtResource("3_ip8tk")
-left_hand_slot = ExtResource("3_ip8tk")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=590069713]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 5, 7)
